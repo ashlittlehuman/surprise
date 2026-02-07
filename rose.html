@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day</title>
+    <style>
+        :root {
+            --rose-red: #d52d2d;
+            --dark-red: #a31d1d;
+            --stem-green: #638c3c;
+            --leaf-green: #7eb344;
+            --text-color: #7a2048;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- THE ROSE --- */
+        .rose-wrapper {
+            position: relative;
+            width: 100px;
+            height: 250px;
+            margin: 0 auto;
+            animation: sway 5s ease-in-out infinite;
+        }
+
+        .flower-head {
+            position: relative;
+            width: 80px;
+            height: 90px;
+            margin: 0 auto;
+            z-index: 5;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--rose-red);
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+            transform-origin: bottom center;
+            animation: bloom 2s ease-out forwards;
+        }
+
+        /* Layering petals for a 3D bud look */
+        .petal.center { width: 40px; height: 50px; left: 20px; bottom: 0; z-index: 10; background: var(--dark-red); border-radius: 50%; }
+        .petal:nth-child(2) { transform: scale(0.8) rotate(15deg); }
+        .petal:nth-child(3) { transform: scale(0.8) rotate(-15deg); }
+        .petal:nth-child(4) { transform: scale(0.9) rotate(35deg); }
+        .petal:nth-child(5) { transform: scale(0.9) rotate(-35deg); }
+
+        .stem {
+            width: 6px;
+            height: 180px;
+            background: var(--stem-green);
+            margin: -5px auto 0;
+            position: relative;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* Leaves */
+        .leaf {
+            position: absolute;
+            width: 45px;
+            height: 25px;
+            background: var(--leaf-green);
+            border-radius: 0 100% 0 100%;
+            box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+        }
+
+        .leaf.left {
+            left: -40px;
+            top: 50px;
+            transform: rotate(-25deg);
+        }
+
+        .leaf.right {
+            right: -40px;
+            top: 30px;
+            transform: rotate(205deg);
+        }
+
+        /* --- TEXT --- */
+        .text-content {
+            margin-top: 30px;
+            color: var(--text-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            max-width: 400px;
+            margin: 15px auto;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes bloom {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Heart Petals Background */
+        .bg-elements {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-item {
+            position: absolute;
+            color: rgba(213, 45, 45, 0.3);
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-elements" id="bg"></div>
+
+    <div class="container">
+        <div class="rose-wrapper">
+            <div class="flower-head">
+                <div class="petal center"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <div class="text-content">
+            <h1>Happy Rose Day MAZHI ASHWIII❤️</h1>
+            <p> I am so fucking lucky to have you in my life. I LOVE YOU SO MUCH. You have no idea how much I care about you. You mean so much to me. I would literally trust you with my life.  You are the first thing on my mind when i wake up and the last on my mind when i go to sleep. I never stop thinking about you.No matter what, you will always be in my heart. mazhi bacchi, mazhi kuchipuchi, mazha shona baccha, mazhi golgappi I LOVE YOU.</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating background hearts/petals
+        const bg = document.getElementById('bg');
+        const items = ['❤', '🌸', '●'];
+        
+        for (let i = 0; i < 30; i++) {
+            const item = document.createElement('div');
+            item.className = 'floating-item';
+            item.innerText = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            item.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            item.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(item);
+        }
+    </script>
+</body>
+</html>
